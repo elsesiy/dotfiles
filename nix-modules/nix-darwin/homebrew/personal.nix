@@ -17,6 +17,7 @@
       "fluidvoice"
       "keybase"
       "ledger-wallet" # x86_64-linux only
+      "maccy"
       "macfuse"
       "rapidapi"
       "sshfs-mac"
