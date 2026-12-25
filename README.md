@@ -66,7 +66,7 @@ Central place to manage my dotfiles.
        # (Optional) Start brew services, e.g.
        brew services start omlx
 
-5. Start `nvim` and run `:MasonInstallAll`
+5. Start `nvim`, plugins install on first launch. Language servers and tools come from Nix (`home-manager/common.nix`)
 
 ### Nix
 Supported systems: `["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"]`

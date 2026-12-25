@@ -1,4 +1,7 @@
-{ pkgs, unstable, lib, username, ... }: {
+{ pkgs, unstable, lib, username, ... }:
+let
+  isWork = username == "jelsesiy"; # same rule as is_work in nvim/lua/env.lua
+in {
 
   home.username = lib.mkDefault "${username}";
   home.homeDirectory = lib.mkDefault "/home/${username}";
@@ -103,6 +106,10 @@
     package = lib.mkDefault pkgs.nixVersions.stable;
   };
 
+  # jdtls debug bundle, read by nvim/lua/plugins/java.lua
+  xdg.dataFile."nvim/nix/java-debug".source =
+    "${unstable.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server";
+
   programs = {
     home-manager.enable = true;
 
@@ -144,6 +151,51 @@
       viAlias = true;
       vimAlias = true;
       vimdiffAlias = true;
+
+      # language servers, debug adapters, formatters and linters (replaces mason.nvim)
+      extraPackages = with unstable; [
+        # dap
+        delve
+        # nixpkgs ships the adapter only as part of the VS Code extension.
+        # stable: unstable is not cached for darwin and fails to build
+        (pkgs.writeShellScriptBin "codelldb" ''exec ${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb "$@"'')
+
+        # lsp
+        bash-language-server
+        docker-compose-language-service
+        dockerfile-language-server
+        gopls
+        jdt-language-server
+        lua-language-server
+        ruff
+        yaml-language-server
+
+        # formatting
+        gofumpt
+        google-java-format
+        gotools # goimports
+        nixfmt
+        shfmt
+        stylua
+        yamlfix
+
+        # lint
+        golangci-lint
+        hadolint
+        shellcheck
+        sqlfluff
+        yamllint
+
+        # spelling
+        codespell
+      ] ++ lib.optionals isWork [
+        terraform-ls
+        tflint
+        tfsec
+      ] ++ lib.optionals (!isWork) [
+        nil
+        pkgs.zls # must match pkgs.zig
+      ];
     };
 
     starship = {

@@ -1,12 +1,6 @@
 local plugins = {
   -- override misc built-in plugin configs
   {
-    "mason-org/mason.nvim",
-    opts = {
-      PATH = "prepend",
-    },
-  },
-  {
     "nvim-treesitter/nvim-treesitter",
     opts = {
       ensure_installed = {
@@ -139,6 +133,11 @@ local plugins = {
   },
 
   -- disable misc built-in plugins
+  -- tools come from nix, see nix-modules/home-manager/common.nix
+  {
+    "mason-org/mason.nvim",
+    enabled = false,
+  },
   {
     "hrsh7th/nvim-cmp",
     enabled = false,

@@ -1,4 +1,3 @@
-local env = require("env")
 ---@type ChadrcConfig
 local M = {}
 
@@ -18,11 +17,6 @@ M.ui = {
 
 M.lsp = {
   signature = false,
-}
-
-M.mason = {
-  cmd = true,
-  pkgs = env.mason_pkgs(),
 }
 
 return M
