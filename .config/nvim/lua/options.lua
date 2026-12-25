@@ -30,8 +30,8 @@ vim.opt.colorcolumn = "80"
 vim.opt.backup = false
 -- Persistent undotree
 vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
--- Stop newline continution of comments
-vim.opt.formatoptions:remove("c", "r", "o")
+-- Stop newline continuation of comments
+vim.opt.formatoptions:remove({ "c", "r", "o" })
 -- Disable clipboard
 vim.opt.clipboard = ""
 -- Disable lsp logging, set to "debug" when needed

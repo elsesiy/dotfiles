@@ -28,6 +28,9 @@ vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     vim.schedule(function()
+      if not vim.api.nvim_buf_is_valid(args.buf) then
+        return
+      end
       -- nvim 0.11 defaults: https://neovim.io/doc/user/lsp.html#_global-defaults
       pcall(vim.keymap.del, "n", "gD", { buf = args.buf })
       pcall(vim.keymap.del, "n", "gd", { buf = args.buf })
@@ -53,4 +56,9 @@ vim.api.nvim_create_autocmd("VimResized", {
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("no_auto_comment", {}),
   callback = function() vim.opt_local.formatoptions:remove({ "c", "r", "o" }) end,
+})
+
+-- flash yanked and put text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  callback = function() vim.hl.hl_op() end,
 })

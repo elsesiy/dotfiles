@@ -13,7 +13,12 @@ map("n", "<C-l>", "<C-w>l", { desc = "switch window right" })
 map("n", "<C-j>", "<C-w>j", { desc = "switch window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "switch window up" })
 
-map("n", "<Esc>", "<cmd>noh<CR>", { desc = "general clear highlights" })
+-- <C-l> moves windows, so <Esc> also clears multicursors
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "clear highlights and multicursors" })
 
 -- global lsp mappings
 map("n", "<leader>dq", vim.diagnostic.setloclist, { desc = "LSP diagnostic loclist" })

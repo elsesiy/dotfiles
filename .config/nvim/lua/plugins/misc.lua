@@ -175,10 +175,9 @@ local plugins = {
     },
     opts = {},
   },
-  { "machakann/vim-highlightedyank", event = "VeryLazy" },
   { "kevinhwang91/nvim-bqf", event = "VeryLazy" },
   ---- Detect tabstop and shiftwidth automatically, maybe replace with faster alternatives
-  { "tpope/vim-sleuth", opts = {} },
+  { "tpope/vim-sleuth", lazy = false },
   -- { "Darazaki/indent-o-matic", opts = {} },
   -- { "NMAC427/guess-indent.nvim", opts = {} },
 
@@ -196,9 +195,9 @@ local plugins = {
       "kevinhwang91/promise-async",
     },
     keys = {
-      { "zR", function() require("ufo").openAllFolds() end, "Open all folds" },
-      { "zM", function() require("ufo").closeAllFolds() end, "Close all folds" },
-      { "zV", function() require("ufo").peekFoldedLinesUnderCursor() end, "Peek folded lines" },
+      { "zR", function() require("ufo").openAllFolds() end, desc = "Open all folds" },
+      { "zM", function() require("ufo").closeAllFolds() end, desc = "Close all folds" },
+      { "zV", function() require("ufo").peekFoldedLinesUnderCursor() end, desc = "Peek folded lines" },
     },
   },
 
@@ -213,9 +212,6 @@ local plugins = {
       { "<leader>lm", "<cmd> TSJJoin <CR>", desc = "TreeSJ join" },
     },
   },
-
-  -- fix until https://github.com/neovim/neovim/issues/12517 lands to avoid files opening in quickfix and similar buffers
-  { "stevearc/stickybuf.nvim", opts = {} },
 
   -- highlight colors, replaces NvChad/nvim-colorizer.lua
   {
@@ -243,7 +239,6 @@ local plugins = {
     },
     opts = {
       anti_conceal = { enabled = false },
-      blink = { enabled = true },
       completions = { lsp = { enabled = true } },
       file_types = { "markdown", "md", "AgenticChat" },
     },
@@ -252,7 +247,12 @@ local plugins = {
   -- more/enhanced treesitter textobjects
   {
     "nvim-mini/mini.ai",
-    config = function() require("mini.ai").setup() end,
+    config = function()
+      -- keep the nvim 0.13 al/il and an/in text objects
+      require("mini.ai").setup({
+        mappings = { around_next = "aN", inside_next = "iN", around_last = "aL", inside_last = "iL" },
+      })
+    end,
     event = "VeryLazy",
     version = "*",
   },

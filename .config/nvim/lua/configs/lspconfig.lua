@@ -6,6 +6,18 @@ nvlsp.defaults()
 
 local servers = env.lsp_servers()
 
+vim.lsp.config("zls", {
+  capabilities = capabilities,
+  on_attach = nvlsp.on_attach,
+  on_init = nvlsp.on_init,
+  settings = {
+    zls = {
+      semantic_tokens = "partial",
+    },
+  },
+})
+
+-- enable() attaches at once, so server settings must come before this loop
 for _, lsp in ipairs(servers) do
   vim.lsp.config(lsp, {
     on_attach = nvlsp.on_attach,
@@ -88,18 +100,6 @@ vim.lsp.config("yamlls", {
   },
 })
 vim.lsp.enable("yamlls")
-
-vim.lsp.config("zls", {
-  capabilities = capabilities,
-  on_attach = nvlsp.on_attach,
-  on_init = nvlsp.on_init,
-  settings = {
-    zls = {
-      semantic_tokens = "partial",
-    },
-  },
-})
-vim.lsp.enable("zls")
 
 ---- keymaps -----
 vim.keymap.set("n", "<leader>I", function()
