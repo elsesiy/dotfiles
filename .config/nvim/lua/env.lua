@@ -22,8 +22,7 @@ M.linters = function()
   }
 
   if is_work then
-    local terraform = { "tflint", "tfsec" }
-    table.insert(common, terraform)
+    common.terraform = { "tflint", "tfsec" }
   end
 
   return common

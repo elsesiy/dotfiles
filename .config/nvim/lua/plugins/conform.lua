@@ -20,7 +20,7 @@ return {
       json = { "jq" },
       lua = { "stylua" },
       nix = { "nixfmt" },
-      python = { "ruff_organize_imports", "ruff_format", "ruff_fix" },
+      python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
       rust = { "rustfmt" },
       sh = { "shfmt" },
       terraform = { "terraform_fmt" },

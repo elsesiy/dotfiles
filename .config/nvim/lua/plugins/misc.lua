@@ -139,10 +139,6 @@ local plugins = {
     enabled = false,
   },
   {
-    "hrsh7th/nvim-cmp",
-    enabled = false,
-  },
-  {
     "nvim-tree/nvim-tree.lua",
     enabled = false,
   },
@@ -243,7 +239,7 @@ local plugins = {
     },
     ft = { "markdown" },
     keys = {
-      { "<Leader>md", "::RenderMarkdown toggle<CR>", desc = "RenderMarkdown toggle" },
+      { "<Leader>md", ":RenderMarkdown toggle<CR>", desc = "RenderMarkdown toggle" },
     },
     opts = {
       anti_conceal = { enabled = false },

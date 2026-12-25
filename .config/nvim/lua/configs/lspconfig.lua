@@ -101,27 +101,6 @@ vim.lsp.config("zls", {
 })
 vim.lsp.enable("zls")
 
----- lsp customization ----
-vim.lsp.config("*", {
-  handlers = {
-    ["textDocument/hover"] = function(err, result, ctx, config)
-      config = config or {}
-      config.border = config.border or {
-        { "╭", "Comment" },
-        { "─", "Comment" },
-        { "╮", "Comment" },
-        { "│", "Comment" },
-        { "╯", "Comment" },
-        { "─", "Comment" },
-        { "╰", "Comment" },
-        { "│", "Comment" },
-      }
-      config.silent = config.silent or true
-      return vim.lsp.handlers.hover(err, result, ctx, config)
-    end,
-  },
-})
-
 ---- keymaps -----
 vim.keymap.set("n", "<leader>I", function()
   --- @diagnostic disable: missing-parameter
