@@ -81,7 +81,7 @@
     unstable.rust-analyzer
     unstable.rustc
     unstable.rustfmt
-  ] ++ lib.optionals pkgs.stdenv.isLinux [ 
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.ghostty.terminfo # remote shells inherit TERM=xterm-ghostty from local ghostty
   ];
 
@@ -160,9 +160,10 @@
 
     zellij = {
       enable = true;
-      attachExistingSession = true;
-      exitShellOnExit = true;
-      enableFishIntegration = pkgs.stdenv.isLinux; # Rex multiplexes on macOS
+      # Rex multiplexes on macOS
+      attachExistingSession = pkgs.stdenv.hostPlatform.isLinux;
+      exitShellOnExit = pkgs.stdenv.hostPlatform.isLinux;
+      enableFishIntegration = pkgs.stdenv.hostPlatform.isLinux;
     };
 
     zoxide = {
