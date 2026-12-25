@@ -6,9 +6,5 @@ return {
   keys = {
     { "<leader>fl", function() require("lint").try_lint() end, desc = "Lint file" },
   },
-  config = function() require("lint").linters_by_ft = env.linters() end
-
-
-
-
+  config = function() require("lint").linters_by_ft = env.linters() end,
 }

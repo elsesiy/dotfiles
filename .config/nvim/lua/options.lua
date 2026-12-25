@@ -50,5 +50,5 @@ vim.opt.diffopt:append("algorithm:patience")
 vim.opt.diffopt:append("indent-heuristic")
 
 if env.is_cws() then
-  vim.g.clipboard = 'osc52'
+  vim.g.clipboard = "osc52"
 end
