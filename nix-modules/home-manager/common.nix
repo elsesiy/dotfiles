@@ -110,6 +110,12 @@ in {
   xdg.dataFile."nvim/nix/java-debug".source =
     "${unstable.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server";
 
+  # neotest-java test runner, same hash as the one the plugin pins
+  xdg.dataFile."nvim/neotest-java/junit-platform-console-standalone-6.0.3.jar".source = pkgs.fetchurl {
+    url = "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/6.0.3/junit-platform-console-standalone-6.0.3.jar";
+    hash = "sha256-O6DWFQr3khShQR+eovvvhk7vaLaMiaF/ZywLib/506I=";
+  };
+
   programs = {
     home-manager.enable = true;
 
